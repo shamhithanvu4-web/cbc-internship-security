@@ -1,12 +1,14 @@
-# Day 1: Linux, users and permissions
 
-What I built: ...
+# Day 1: Linux, Users and Permissions
 
-What it printed: ...
+What I built: Created secret.txt and shared.txt using a Bash script.
 
-What I learned: ...
+What it printed: Displayed file permissions in symbolic and numeric formats.
+
+What I learned: chmod changes file permissions. 777 is dangerous because it gives everyone read, write and execute permissions.
 
 ![output](output.png)
+
 
 ---
 <details><summary>Today's steps (the same as in your classroom)</summary>
