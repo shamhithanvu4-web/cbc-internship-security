@@ -1,14 +1,19 @@
 
-# day-06/owasp_map.py
-# Maps practice-app pages to OWASP Top 10 (2021) risks.
-
+# Day 6: OWASP Top 10 and your lab
+import os
 import sys
 
-sys.path.insert(0, "practice-app")
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PRACTICE_APP_DIR = os.path.join(BASE_DIR, "practice-app")
+
+sys.path.insert(0, PRACTICE_APP_DIR)
+
 from app import app
 
-c = app.test_client()
+# Create a Flask test client
+client = app.test_client()
 
+# Map application pages to OWASP Top 10 risks
 pages = [
     ("GET", "/login", "A03 Injection (SQL) and A07 Identification and authentication failures"),
     ("GET", "/search?q=pen", "A03 Injection (XSS: input shown as HTML)"),
@@ -17,8 +22,12 @@ pages = [
     ("GET", "/", "A05 Security misconfiguration (headers, debug)"),
 ]
 
+# Visit each page and display its response
 for method, path, risk in pages:
-    r = c.open(path, method=method)
-    print(f"{r.status_code}  {path:15} -> {risk}")
+    response = client.open(path, method=method)
+    print(f"{response.status_code}  {path:15} -> {risk}")
 
-print("\nAlso in the code: A02 Cryptographic failures (plain passwords) and a secret key written in app.py.")
+# Display additional security risks
+print("\nAlso in the code:")
+print("A02 Cryptographic failures (plain passwords)")
+print("Secret key written directly in app.py")
