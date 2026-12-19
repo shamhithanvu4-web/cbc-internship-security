@@ -1,0 +1,3 @@
+DEBUG = True
+API_KEY = "sk_test_51Hxxxxxxxx"
+AWS = "AKIAABCDEFGHIJKLMNOP"
